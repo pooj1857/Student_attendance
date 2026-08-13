@@ -1,0 +1,124 @@
+{% extends 'attendance/base.html' %}
+
+{% block title %}Mark Attendance{% endblock %}
+
+{% block content %}
+
+<h1 class="page-title">📋 Mark Attendance</h1>
+
+<div class="content-box">
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <!-- Subject -->
+        <div class="form-group">
+
+            <label>Subject</label>
+
+            <select name="subject" required>
+
+                <option value="">
+                    Select Subject
+                </option>
+
+                {% for subject in subjects %}
+
+                    <option value="{{ subject.id }}">
+                        {{ subject.subject_name }}
+                        ({{ subject.subject_code }})
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+
+        <!-- Date -->
+        <div class="form-group">
+
+            <label>Date</label>
+
+            <input
+                type="date"
+                name="date"
+                required
+            >
+
+        </div>
+
+
+        <!-- Students -->
+
+        <h2>Students</h2>
+
+        <br>
+
+        <table>
+
+            <tr>
+                <th>Roll Number</th>
+                <th>Student Name</th>
+                <th>Attendance</th>
+            </tr>
+
+            {% for student in students %}
+
+            <tr>
+
+                <td>
+                    {{ student.roll_number }}
+                </td>
+
+                <td>
+                    {{ student.name }}
+                </td>
+
+                <td>
+
+                    <select name="status_{{ student.id }}">
+
+                        <option value="Present">
+                            Present
+                        </option>
+
+                        <option value="Absent">
+                            Absent
+                        </option>
+
+                    </select>
+
+                </td>
+
+            </tr>
+
+            {% empty %}
+
+            <tr>
+
+                <td colspan="3">
+                    No students found.
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+        <br>
+
+        <button
+            type="submit"
+            class="btn">
+            ✅ Mark Attendance
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,74 @@
+{% extends 'attendance/base.html' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<h1 class="page-title">📊 Dashboard</h1>
+
+<div class="cards">
+
+    <div class="card">
+        <h3>Total Students</h3>
+        <p>{{ total_students }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Total Subjects</h3>
+        <p>{{ total_subjects }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Present</h3>
+        <p>{{ present }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Absent</h3>
+        <p>{{ absent }}</p>
+    </div>
+
+</div>
+
+<div class="content-box">
+
+    <h2>Recent Attendance</h2>
+    <br>
+
+    <table>
+
+        <tr>
+            <th>Student</th>
+            <th>Subject</th>
+            <th>Date</th>
+            <th>Status</th>
+        </tr>
+
+        {% for record in recent_attendance %}
+        <tr>
+
+            <td>{{ record.student.name }}</td>
+            <td>{{ record.subject.subject_name }}</td>
+            <td>{{ record.date }}</td>
+
+            <td>
+                {% if record.status %}
+                    ✅ Present
+                {% else %}
+                    ❌ Absent
+                {% endif %}
+            </td>
+
+        </tr>
+
+        {% empty %}
+        <tr>
+            <td colspan="4">No attendance records found.</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+</div>
+
+{% endblock %}

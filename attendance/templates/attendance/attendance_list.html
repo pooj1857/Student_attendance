@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Attendance Records</title>
+</head>
+<body>
+
+    <h1>Attendance Records</h1>
+
+    <table border="1" cellpadding="10">
+        <tr>
+            <th>Student</th>
+            <th>Subject</th>
+            <th>Date</th>
+            <th>Status</th>
+        </tr>
+
+        {% for attendance in attendances %}
+        <tr>
+            <td>{{ attendance.student.name }}</td>
+            <td>{{ attendance.subject.subject_name }}</td>
+            <td>{{ attendance.date }}</td>
+
+            <td>
+                {% if attendance.status %}
+                    Present
+                {% else %}
+                    Absent
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+</body>
+</html>
